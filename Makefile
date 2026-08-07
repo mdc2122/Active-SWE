@@ -1,4 +1,11 @@
-# Active-SWE workflow targets.
+# Active-SWE developer utility targets.
+#
+# The public evaluation entry point is:
+#   active-swe-eval --config config/evaluation.json
+#
+# The direct targets below are useful for debugging individual Recorded,
+# Potential, and Judge steps. They use explicit model environment variables and
+# do not replace the task-JSON controller workflow.
 #
 # Defaults are conservative:
 # - DATA must be supplied from the separately distributed Hugging Face dataset.
@@ -22,7 +29,9 @@ ifneq ($(strip $(DATA_EXTEND)),)
 DATA_PATHS += $(DATA_EXTEND)
 endif
 
-RUN_ROOT ?= ./runs/manual
+TASK_ID ?= manual
+RUN_TIMESTAMP ?= $(shell date -u +%Y%m%dT%H%M%SZ)
+RUN_ROOT ?= ./runs/$(TASK_ID)/$(RUN_TIMESTAMP)
 OUTDIR ?= $(RUN_ROOT)/results
 WORKDIR ?= $(RUN_ROOT)/debug
 CONCURRENCY ?= 4
@@ -40,7 +49,7 @@ RECORDED_RESULT ?= $(OUTDIR)/recorded.jsonl
 POTENTIAL_RESULT ?= $(OUTDIR)/potential.jsonl
 JUDGE_RESULT ?= $(OUTDIR)/judge.jsonl
 
-# Stage 1/2 are offline except for their fixed-destination API tunnel.
+# Recorded/Potential are offline except for their fixed-destination API tunnel.
 ALLOW_NETWORK ?= 0
 API_TUNNEL_SOCKET ?= $(ACTIVE_SWE_API_TUNNEL_SOCKET)
 API_TUNNEL_BRIDGE ?= $(ACTIVE_SWE_API_TUNNEL_BRIDGE)
@@ -79,30 +88,32 @@ ifneq ($(LIMIT),0)
 LIMIT_FLAG := --limit $(LIMIT)
 endif
 
-.PHONY: help install validate validate-data pull-images pull-first build-api-tunnel full-flow recorded-gen recorded-eval potential-gen potential-eval judge metrics compile clean require-data require-api require-stage12-network require-submission require-recorded-result require-potential-result require-potential-evaluated
+.PHONY: help install validate validate-data pull-images pull-first build-api-tunnel full-flow recorded-gen recorded-eval potential-gen potential-eval judge metrics compile clean require-data require-api require-recorded-potential-network require-submission require-recorded-result require-potential-result require-potential-evaluated
 
 help:
-	@echo "Active-SWE workflow"
+	@echo "Active-SWE developer utilities"
+	@echo "  Canonical evaluation: active-swe-eval --config config/evaluation.json"
 	@echo ""
 	@echo "Data variables:"
 	@echo "  DATA=<path to a downloaded Hugging Face JSONL>"
 	@echo "  DATA_PRIMARY=<path to the downloaded Active-SWE JSONL>"
 	@echo "  DATA_EXTEND=<path to the downloaded extended JSONL>"
 	@echo ""
-	@echo "Common variables:"
+	@echo "Common variables for direct targets:"
 	@echo "  LIMIT=0                  0 means full dataset; e.g. LIMIT=5 for smoke"
 	@echo "  CONCURRENCY=4"
 	@echo "  MAX_TURNS=300            per-task Claude Code turn limit"
 	@echo "  CLAUDE_TIMEOUT_SECONDS=5400  per-task Claude Code limit (90 min)"
-	@echo "  RUN_ROOT=<run-root>      default: ./runs/manual"
+	@echo "  TASK_ID=manual           direct-run task ID"
+	@echo "  RUN_ROOT=<run-root>      default: ./runs/<task-id>/<timestamp>"
 	@echo "  OUTDIR=<run-root>/results"
 	@echo "  WORKDIR=<run-root>/debug"
 	@echo "  MODEL=<model>            required for generation/Judge targets"
 	@echo "  BASE_URL=<url>           required for generation/Judge targets"
-	@echo "  API_TUNNEL_SOCKET=<path> Stage 1/2 fixed-destination tunnel socket"
-	@echo "  API_TUNNEL_BRIDGE=<path> Stage 1/2 bridge file or bundle directory"
+	@echo "  API_TUNNEL_SOCKET=<path> Recorded/Potential fixed-destination tunnel socket"
+	@echo "  API_TUNNEL_BRIDGE=<path> Recorded/Potential bridge file or bundle directory"
 	@echo "  ALLOW_NETWORK=0          set 1 only for unrestricted local debugging"
-	@echo "  JUDGE_ALLOW_NETWORK=1    Judge network behavior, separate from Stage 1/2"
+	@echo "  JUDGE_ALLOW_NETWORK=1    Judge network behavior, separate from Recorded/Potential"
 	@echo "  KEEP_ORIGINAL_GIT=0      official runs should keep this at 0"
 	@echo "  PULL=0                   set to 1 to docker pull missing images in runners"
 	@echo "  RESUME=0                set to 1 to skip completed (set, instance_id) rows"
@@ -112,7 +123,7 @@ help:
 	@echo "  make validate            schema/data checks"
 	@echo "  make pull-images DATA=<JSONL>  pull unique images from JSONL"
 	@echo "  make pull-first DATA=<JSONL>   pull the first image from JSONL"
-	@echo "  make build-api-tunnel    rebuild the Stage 1/2 socket bridge with Go"
+	@echo "  make build-api-tunnel    rebuild the Recorded/Potential socket bridge with Go"
 	@echo "  make full-flow LIMIT=5   run Recorded -> Potential -> Judge -> metrics"
 	@echo "  make recorded-gen LIMIT=5      generate and evaluate code patches"
 	@echo "  make recorded-eval SUBMISSION=predictions.jsonl"
@@ -132,7 +143,7 @@ require-api:
 	@test -n "$(MODEL)" || (echo "ERROR: MODEL is required for generation/Judge targets" >&2; exit 2)
 	@test -n "$(TOOLS_DIR)" || (echo "ERROR: TOOLS_DIR is required for generation/Judge targets" >&2; exit 2)
 
-require-stage12-network:
+require-recorded-potential-network:
 	@if [ "$(ALLOW_NETWORK)" = "1" ]; then \
 	  :; \
 	else \
@@ -200,7 +211,7 @@ full-flow: require-api require-data
 		DATA="$(DATA)" OUTDIR="$(OUTDIR)" \
 		RECORDED_RESULT="$(OUTDIR)/recorded.jsonl" POTENTIAL_RESULT="$(OUTDIR)/potential.jsonl" JUDGE_RESULT="$(OUTDIR)/judge.jsonl"
 
-recorded-gen: require-api require-data require-stage12-network
+recorded-gen: require-api require-data require-recorded-potential-network
 	mkdir -p $(OUTDIR) $(WORKDIR)
 	$(PY) -m active_swe.run_recorded --input $(DATA) \
 		--output $(RECORDED_RESULT) \
@@ -217,7 +228,7 @@ recorded-eval: require-data require-submission
 		--workdir $(WORKDIR)/recorded_eval \
 		--concurrency $(CONCURRENCY) $(LIMIT_FLAG) $(RESUME_FLAG) $(GIT_FLAG) $(PULL_FLAG)
 
-potential-gen: require-api require-data require-recorded-result require-stage12-network
+potential-gen: require-api require-data require-recorded-result require-recorded-potential-network
 	mkdir -p $(OUTDIR) $(WORKDIR)
 	$(PY) -m active_swe.run_potential --input $(DATA) \
 		--result $(RECORDED_RESULT) \
