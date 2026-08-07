@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Dispatcher runtime outputs
+workdir*/
+runs/
+workdirs/
+active-swe-runs/
+*.log
+*.out.jsonl
+
+# Project-local evaluation configuration and public dataset materialization
+config/models.json
+config/evaluation/models.json
+config/judge/models.json
+config/evaluation.json
+config/.env
+data/
+
+# Automatically installed local evaluation tools
+.[t]ools/
+
+# Docker
+# (large image layers are pulled on demand; we don't build here)
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

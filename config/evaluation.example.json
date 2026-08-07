@@ -1,0 +1,29 @@
+{
+  "id": "claude-main",
+  "input": {
+    "data": "data/Active-SWE.parquet",
+    "limit": 0
+  },
+  "output": {
+    "root": "runs"
+  },
+  "execution": {
+    "image_pull_concurrency": 4
+  },
+  "evaluation_models": [
+    {
+      "id": "claude-sonnet",
+      "model": "claude-sonnet-4-6",
+      "base_url": "https://api.anthropic.com",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "concurrency": 4
+    }
+  ],
+  "judge_model": {
+    "id": "qwen-judge",
+    "model": "Qwen3.5-35B-A3B",
+    "base_url": "https://your-anthropic-compatible-endpoint.example",
+    "api_key_env": "JUDGE_API_KEY",
+    "concurrency": 4
+  }
+}

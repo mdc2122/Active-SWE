@@ -1,0 +1,9 @@
+include Makefile
+include requirements.txt
+recursive-include active_swe/bin README.md SHA256SUMS THIRD_PARTY_NOTICES.md active-swe-api-socket-bridge
+recursive-include scripts *.go *.py *.sh
+recursive-include docs *.md *.png
+recursive-include config *.json *.example
+recursive-include .claude *.md *.py
+recursive-include .codex *.md
+global-exclude *.py[cod]

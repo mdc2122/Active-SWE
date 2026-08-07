@@ -1,0 +1,6 @@
+# Active-SWE harness runtime dependencies.
+# (gen mode additionally requires the Claude Code CLI, provided via --tools-dir;
+#  Docker is invoked via the CLI, so no Python Docker SDK is needed.)
+jinja2>=3.0,<4.0
+pyarrow>=12.0
+huggingface_hub>=0.24,<2.0
