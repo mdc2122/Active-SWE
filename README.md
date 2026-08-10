@@ -11,7 +11,6 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2608.04682"><img src="https://img.shields.io/badge/arXiv-2608.04682-b31b1b.svg" alt="Paper"></a>
   <a href="https://hbinli.github.io/Active-SWE/"><img src="https://img.shields.io/badge/Project-Page-2563eb.svg" alt="Project Page"></a>
-  <a href="https://huggingface.co/spaces/XLearning-SCU/Active-SWE-Leaderboard"><img src="https://img.shields.io/badge/%F0%9F%A4%97-HF%20Space-f4c430.svg" alt="Hugging Face Space"></a>
   <a href="https://huggingface.co/datasets/XLearning-SCU/Active-SWE"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-f4c430.svg" alt="Dataset"></a>
   <a href="https://www.xiaohongshu.com/discovery/item/6a73ff6700000000250072b9"><img src="https://img.shields.io/badge/Chinese-Introduction-ff2442.svg" alt="Chinese Introduction"></a>
 </p>
