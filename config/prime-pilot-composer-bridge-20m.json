@@ -1,0 +1,34 @@
+{
+  "id": "prime-pilot-composer-bridge-20m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/prime-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 1200,
+  "model_budget_seconds": 1200,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "composer-25-regular-bridge",
+      "provider": "cursor-acp",
+      "model": "composer-2.5",
+      "description": "Composer 2.5 via Prime cursor-acp with kernel bridge + intercept ON (20m budget)",
+      "env": {
+        "PRIME_ACP_KERNEL_BRIDGE": "1",
+        "PRIME_ACP_INTERCEPT_TERMINAL": "1",
+        "PRIME_ACP_INTERCEPT_PYTHON": "1",
+        "PRIME_ACP_ROUTE_CODE_FENCES": "1",
+        "PRIME_ACP_MIRROR_CURSOR_TOOLS": "1",
+        "CURSOR_ACP_DEBUG": "false",
+        "CURSOR_ACP_AUTO_ALLOW": "true",
+        "AGENT_CLI_CREDENTIAL_STORE": "file",
+        "CURSOR_ACP_COMMAND": "python3",
+        "CURSOR_ACP_ARGS": "/Users/Morley/buzz-composer25-regular-shim/cursor-acp-regular-composer.py acp",
+        "PRIME_CURSOR_ACP_SHIM": "/Users/Morley/buzz-composer25-regular-shim/cursor-acp-regular-composer.py"
+      }
+    }
+  ]
+}

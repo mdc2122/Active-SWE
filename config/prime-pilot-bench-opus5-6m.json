@@ -1,0 +1,22 @@
+{
+  "id": "prime-pilot-bench-opus5-6m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/prime-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 420,
+  "model_budget_seconds": 360,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "opus5-high",
+      "provider": "cliproxy",
+      "model": "claude-opus-5-high",
+      "thinking": "high",
+      "description": "Opus 5 cliproxy thinking=high 6m pylint trio"
+    }
+  ]
+}

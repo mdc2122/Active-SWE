@@ -1,0 +1,21 @@
+{
+  "id": "prime-pilot-composer-15m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/prime-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "composer-25-regular",
+      "provider": "cursor-acp",
+      "model": "composer-2.5",
+      "description": "Composer 2.5 regular via Prime Agent cursor-acp provider (15m budget, pylint trio)"
+    }
+  ]
+}
