@@ -1,0 +1,15 @@
+{
+  "id": "omp-pilot-grok46-15m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 240,
+  "model_budget_seconds": 900,
+  "models": [
+    {
+      "id": "grok-46-xhigh",
+      "omp_model": "cursor/cursor-grok-4.6",
+      "thinking": "xhigh",
+      "description": "Grok 4.6 xhigh via OMP cursor path (15m budget, full 10-task input)"
+    }
+  ]
+}

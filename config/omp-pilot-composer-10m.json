@@ -1,0 +1,14 @@
+{
+  "id": "omp-pilot-composer-10m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 240,
+  "model_budget_seconds": 600,
+  "models": [
+    {
+      "id": "composer-25-omp",
+      "omp_model": "cursor/composer-2.5",
+      "description": "Composer 2.5 regular via OMP harness, default thinking (10m budget, full 10-task input)"
+    }
+  ]
+}

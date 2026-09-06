@@ -1,0 +1,15 @@
+{
+  "id": "omp-pilot-gemini-flash-20m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 240,
+  "model_budget_seconds": 1200,
+  "models": [
+    {
+      "id": "gemini-38-flash-high",
+      "omp_model": "gemini-oauth-cliproxy/gemini-3.8-flash-oauth",
+      "thinking": "high",
+      "description": "Gemini 3.8 Flash high via OMP harness (20m budget, full 10-task input)"
+    }
+  ]
+}

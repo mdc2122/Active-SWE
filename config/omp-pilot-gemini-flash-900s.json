@@ -1,0 +1,21 @@
+{
+  "id": "omp-pilot-gemini-flash-900s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 3600,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577",
+    "django__django-14602"
+  ],
+  "models": [
+    {
+      "id": "gemini-38-flash-high",
+      "omp_model": "gemini-oauth-cliproxy/gemini-3.8-flash-oauth",
+      "thinking": "high",
+      "description": "Gemini 3.8 Flash high via OMP, 900s/task cap rerun"
+    }
+  ]
+}

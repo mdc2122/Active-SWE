@@ -1,0 +1,20 @@
+{
+  "id": "omp-pilot-muse-spark-900s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 2700,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "django__django-14602"
+  ],
+  "models": [
+    {
+      "id": "muse-spark-13-xhigh",
+      "omp_model": "opencode-zen/muse-spark-1.3",
+      "thinking": "xhigh",
+      "description": "Muse Spark 1.3 xhigh via OMP, 900s/task cap rerun of misses"
+    }
+  ]
+}

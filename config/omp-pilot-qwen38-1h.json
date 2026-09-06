@@ -1,0 +1,15 @@
+{
+  "id": "omp-pilot-qwen38-1h",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 3600,
+  "models": [
+    {
+      "id": "qwen38-27b-6bit",
+      "omp_model": "mlxserve-qwen38-cliproxy/mlxserve-qwen38-27b-6bit",
+      "thinking": "low",
+      "description": "Qwen 3.8 27B 6-bit local (mlx-serve studio1 -> cliproxy -> omp), 1h budget"
+    }
+  ]
+}

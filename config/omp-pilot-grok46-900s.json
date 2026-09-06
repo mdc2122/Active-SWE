@@ -1,0 +1,20 @@
+{
+  "id": "omp-pilot-grok46-900s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 2700,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "grok-46-xhigh",
+      "omp_model": "cursor/cursor-grok-4.6",
+      "thinking": "xhigh",
+      "description": "Grok 4.6 xhigh via OMP cursor path, 900s/task cap rerun"
+    }
+  ]
+}

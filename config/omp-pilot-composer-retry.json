@@ -1,0 +1,21 @@
+{
+  "id": "omp-pilot-composer-retry",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 300,
+  "model_budget_seconds": 2800,
+  "only_instances": [
+    "pylint-dev__pylint__4010",
+    "django__django-14602",
+    "django__django-17236",
+    "django__django-14372"
+  ],
+  "models": [
+    {
+      "id": "composer-25-omp-retry",
+      "omp_model": "cursor/composer-2.5",
+      "retry_failed": true,
+      "description": "Composer 2.5 via OMP with eval-feedback retry (one extra iteration on failed eval)"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "omp-pilot-astra-240s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 240,
+  "model_budget_seconds": 1300,
+  "only_instances": [
+    "pylint-dev__pylint__4010",
+    "django__django-14602",
+    "django__django-17236",
+    "django__django-14372"
+  ],
+  "models": [
+    {
+      "id": "astra-low",
+      "omp_model": "gpt6astra-cliproxy/gpt-6-astra",
+      "thinking": "low",
+      "description": "GPT-6 Astra low reasoning via OMP gateway, tight 240s/task cap"
+    }
+  ]
+}

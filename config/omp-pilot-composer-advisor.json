@@ -1,0 +1,21 @@
+{
+  "id": "omp-pilot-composer-advisor",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 3600,
+  "only_instances": [
+    "pylint-dev__pylint__4010",
+    "django__django-14602",
+    "django__django-17236",
+    "django__django-14372"
+  ],
+  "models": [
+    {
+      "id": "composer-25-omp-advisor",
+      "omp_model": "cursor/composer-2.5",
+      "advisor": true,
+      "description": "Composer 2.5 via OMP + GLM53-max advisor (15m/task cap, 60m budget, 4 retry tasks)"
+    }
+  ]
+}

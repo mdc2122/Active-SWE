@@ -1,0 +1,15 @@
+{
+  "id": "omp-pilot-muse-spark-20m",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 240,
+  "model_budget_seconds": 1200,
+  "models": [
+    {
+      "id": "muse-spark-13-xhigh",
+      "omp_model": "opencode-zen/muse-spark-1.3",
+      "thinking": "xhigh",
+      "description": "Muse Spark 1.3 xhigh via OMP harness (20m budget, full 10-task input)"
+    }
+  ]
+}
