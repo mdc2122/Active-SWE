@@ -1,0 +1,20 @@
+{
+  "id": "omp-pilot-dsv41flash-900s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 2400,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "dsv41-flash-high",
+      "omp_model": "deepseek-dsv4-flash-cliproxy/deepseek-dsv41-flash",
+      "thinking": "high",
+      "description": "DeepSeek V4.1 Flash high thinking via OMP cliproxy, 900s/task cap, 40min model budget"
+    }
+  ]
+}

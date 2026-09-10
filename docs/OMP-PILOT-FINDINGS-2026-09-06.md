@@ -16,9 +16,10 @@ containers, prompt wrapper, and eval as `prime_recorded_pilot.py`).
 | muse-spark-1.3 xhigh | omp | 2/4 | converts with time (buzzer-beater `6577`) |
 | gemini-3.8-flash high | omp | 2/5 | converts with time |
 | grok-4.6 xhigh | omp | 1/3 | slow; blanks silently at any cap |
+| deepseek-v4.1-flash high | omp | 1/3 | slow/verbose (2372s); `4010` only, `6577` blank |
 | fable-5.1 low | claude code | 0/3 | same wall, same places |
 | qwen-3.8-27B local | omp | 0/4 | 3×900s timeouts; too slow for any cap |
-| deepseek-v4-pro high | omp | pending | rerun in flight |
+| deepseek-v4-pro high | omp | 1/3 | trio 2448s; `4010`-class convert, `5417` still composer-only |
 | opus-5 high | prime (Aug 26) | 0/1 | 334s timeout mid-sentence on `5417` |
 | gpt-5.6-luna-max | dsh/goose (Aug 22) | 0/10 / 1/2 / 1/3 | never retested fairly |
 
@@ -64,6 +65,8 @@ Always separate speed from capability before ranking.
   (`--bare`, `bypassPermissions`, thinking budget 8k).
 - `config/omp-pilot-*.json`, `config/codex-pilot-astra-5m.json`,
   `config/claude-pilot-fable-15m.json`.
+- `config/omp-pilot-dsv41flash-900s.json` (2026-09-10) — dsv41-flash high via
+  cliproxy, pylint trio, 900s/task cap, 2400s model budget; result 1/3.
 - Machine-side (not committed): `~/.omp/agent/models.yml` gained
   `mlxserve-qwen38-cliproxy`, `gpt6astra-cliproxy` providers;
   `modelRoles.advisor` reverted to `zai-glm53-cliproxy/zai-glm53-max:high`.
