@@ -1,0 +1,22 @@
+{
+  "id": "goose-pilot-glm-acp-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "limit": 1,
+  "models": [
+    {
+      "id": "glm-5.3-high-acp",
+      "mode": "acp",
+      "provider": "custom_cliproxy_zai_glm53",
+      "model": "zai-glm53-high",
+      "description": "GLM 5.3 high via Goose ACP + cliproxy (5417 ablation)",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_cliproxy_zai_glm53.env"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Per-model overlay for `dsh --profile headless --patch <file>`.
+# Placeholders __PROVIDER__ and __MODEL__ are substituted by dsh_recorded_pilot.py.
+- id: agent-default-model
+  config:
+    provider: __PROVIDER__
+    model: __MODEL__

@@ -1,0 +1,19 @@
+{
+  "id": "omp-pilot-composer-selfadv",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 300,
+  "model_budget_seconds": 1000,
+  "only_instances": [
+    "django__django-14602",
+    "django__django-14372"
+  ],
+  "models": [
+    {
+      "id": "composer-25-selfadv",
+      "omp_model": "cursor/composer-2.5",
+      "advisor": true,
+      "description": "Composer 2.5 + composer advisor, single pass no retry, 5m/task"
+    }
+  ]
+}

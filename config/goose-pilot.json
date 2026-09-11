@@ -1,0 +1,37 @@
+{
+  "id": "goose-pilot",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 3600,
+  "model_budget_seconds": 3600,
+  "models": [
+    {
+      "id": "deepseek-v4-flash-high",
+      "provider": "custom_deepseek_direct",
+      "model": "deepseek-v4-flash",
+      "description": "DeepSeek V4 Flash direct API, max reasoning",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_deepseek_direct.env"
+    },
+    {
+      "id": "gpt-5.6-luna-max",
+      "provider": "chatgpt_codex",
+      "model": "gpt-5.6-luna",
+      "description": "GPT-5.6 Luna via ChatGPT Codex OAuth, max reasoning",
+      "env": {
+        "CHATGPT_CODEX_REASONING_EFFORT": "max",
+        "GOOSE_THINKING_EFFORT": "high"
+      }
+    },
+    {
+      "id": "composer-25-regular",
+      "mode": "cursor-headless",
+      "provider": "",
+      "model": "composer-2.5[fast=false]",
+      "description": "Composer 2.5 regular via cursor-agent -p (ACP external client lacks provider binding)"
+    }
+  ]
+}

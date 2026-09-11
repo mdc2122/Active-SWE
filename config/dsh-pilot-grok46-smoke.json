@@ -1,0 +1,22 @@
+{
+  "id": "dsh-pilot-grok46-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "grok-4.6-high",
+      "mode": "dsh",
+      "provider": "grok-4.6-cliproxy",
+      "model": "grok-4.6",
+      "reasoning_effort": "high",
+      "stream_retries": 2,
+      "env_file": "/Users/Morley/.config/cliproxy/client.env",
+      "description": "Grok 4.6 high thinking via DSH headless + studio1 cliproxy xAI"
+    }
+  ]
+}

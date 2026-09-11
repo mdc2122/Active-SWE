@@ -1,0 +1,15 @@
+# Overlay llm-cursor-acp for Kimi K3 high reasoning via Cursor Ultra (morley.campbell@gmail.com).
+- id: llm-cursor-acp
+  config:
+    provider: cursor-acp
+    displayName: Cursor Kimi K3 (ACP)
+    command: python3
+    args: ['/Users/Morley/buzz-composer25-regular-shim/cursor-acp-regular-composer.py']
+    permission: allow
+    env:
+      VM_SHIM_AGENT: /Users/Morley/.local/bin/cursor-agent
+      VM_SHIM_MODEL: kimi-k3[reasoning=high]
+    models:
+      - id: kimi-k3[reasoning=high]
+        name: Kimi K3 high reasoning (Cursor Ultra)
+        contextWindow: 262144

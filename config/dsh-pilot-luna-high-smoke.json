@@ -1,0 +1,20 @@
+{
+  "id": "dsh-pilot-luna-high-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 1800,
+  "model_budget_seconds": 1800,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "gpt-5.6-luna-high",
+      "mode": "dsh",
+      "provider": "gpt-5.6-luna-cliproxy",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "high",
+      "description": "GPT-5.6 Luna via cliproxy, high reasoning (smoke vs max)"
+    }
+  ]
+}

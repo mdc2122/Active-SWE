@@ -1,0 +1,20 @@
+{
+  "id": "goose-pilot-qwen-4bit-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "models": [
+    {
+      "id": "qwen38-27b-4bit",
+      "provider": "custom_cliproxy_qwen_mlxserve",
+      "model": "mlxserve-qwen38-27b-4bit",
+      "description": "Qwen 3.8 27B 4-bit mlx-serve via Goose + cliproxy, reasoning_effort low, max_tokens 16384",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "low"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_cliproxy_qwen_mlxserve.env"
+    }
+  ]
+}

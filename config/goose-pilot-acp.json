@@ -1,0 +1,42 @@
+{
+  "id": "goose-pilot-acp",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 3600,
+  "model_budget_seconds": 3600,
+  "models": [
+    {
+      "id": "deepseek-v4-flash-high",
+      "mode": "acp",
+      "provider": "custom_deepseek_direct",
+      "model": "deepseek-v4-flash",
+      "description": "DeepSeek V4 Flash via Goose ACP, max reasoning",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_deepseek_direct.env"
+    },
+    {
+      "id": "gpt-5.6-luna-max",
+      "mode": "acp",
+      "provider": "chatgpt_codex",
+      "model": "gpt-5.6-luna",
+      "description": "GPT-5.6 Luna via Goose ACP + ChatGPT Codex OAuth, max reasoning",
+      "env": {
+        "CHATGPT_CODEX_REASONING_EFFORT": "max",
+        "GOOSE_THINKING_EFFORT": "high"
+      }
+    },
+    {
+      "id": "composer-25-regular",
+      "mode": "acp",
+      "provider": "cursor-agent",
+      "model": "composer-2.5",
+      "description": "Composer 2.5 regular via Goose ACP (cursor-agent provider + buzz shim)",
+      "env": {
+        "GOOSE_SEARCH_PATHS": "/Users/Morley/buzz-composer25-regular-shim/bin"
+      }
+    }
+  ]
+}

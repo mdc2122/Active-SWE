@@ -1,0 +1,22 @@
+{
+  "id": "dsh-pilot-qwen-4bit-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "qwen38-27b-4bit",
+      "mode": "dsh",
+      "provider": "mlxserve-qwen38-cliproxy",
+      "model": "mlxserve-qwen38-27b-4bit",
+      "reasoning_effort": "low",
+      "stream_retries": 2,
+      "env_file": "/Users/Morley/.config/cliproxy/client.env",
+      "description": "Qwen 3.8 27B 4-bit mlx-serve via DSH headless + cliproxy, reasoning_effort low, max_tokens 16384"
+    }
+  ]
+}

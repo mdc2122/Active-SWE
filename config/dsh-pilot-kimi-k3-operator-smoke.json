@@ -1,0 +1,21 @@
+{
+  "id": "dsh-pilot-kimi-k3-operator-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "kimi-k3-high-operator",
+      "mode": "dsh",
+      "provider": "cursor-acp",
+      "model": "kimi-k3[reasoning=high]",
+      "dsh_preset": "operator",
+      "stream_retries": 2,
+      "description": "Kimi K3 high reasoning via DSH operator + cursor-acp + Cursor Ultra"
+    }
+  ]
+}

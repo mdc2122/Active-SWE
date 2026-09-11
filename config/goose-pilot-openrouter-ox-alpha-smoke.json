@@ -1,0 +1,20 @@
+{
+  "id": "goose-pilot-openrouter-ox-alpha-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 1800,
+  "model_budget_seconds": 1800,
+  "models": [
+    {
+      "id": "openrouter-ox-alpha-high",
+      "provider": "custom_cliproxy_openrouter",
+      "model": "or-ox-alpha",
+      "description": "Ox Alpha (stealth/ox-alpha) via OpenRouter through studio1 cliproxy, high reasoning",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_cliproxy_openrouter.env"
+    }
+  ]
+}

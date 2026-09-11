@@ -1,0 +1,23 @@
+{
+  "id": "dsh-pilot-glm-operator-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "glm-5.3-high-operator",
+      "mode": "dsh",
+      "provider": "zai-glm53-cliproxy",
+      "model": "zai-glm53-high",
+      "reasoning_effort": "high",
+      "dsh_preset": "operator",
+      "stream_retries": 2,
+      "env_file": "/Users/Morley/.config/cliproxy/client.env",
+      "description": "GLM 5.3 high thinking via cliproxy, full DSH operator preset (cordis + subagent pin to DeepSeek)"
+    }
+  ]
+}

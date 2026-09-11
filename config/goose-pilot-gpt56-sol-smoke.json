@@ -1,0 +1,21 @@
+{
+  "id": "goose-pilot-gpt56-sol-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "models": [
+    {
+      "id": "gpt-5.6-sol-high",
+      "provider": "custom_cliproxy_gpt56_sol",
+      "model": "gpt-5.6-sol",
+      "description": "GPT-5.6 Sol high reasoning via Goose + studio1 cliproxy Codex OAuth (morley.campbell@gmail.com)",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high",
+        "CHATGPT_CODEX_REASONING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_cliproxy_gpt56_sol.env"
+    }
+  ]
+}

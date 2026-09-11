@@ -1,0 +1,22 @@
+{
+  "id": "dsh-pilot-clinepass-kimi-k3-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "clinepass-kimi-k3-high",
+      "mode": "dsh",
+      "provider": "clinepass-kimi-k3",
+      "model": "cline-pass/kimi-k3",
+      "reasoning_effort": "high",
+      "stream_retries": 2,
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_clinepass.env",
+      "description": "Kimi K3 high reasoning via DSH headless direct ClinePass API (requiresReasoningContentOnAssistantMessages, preserved reasoning, no cliproxy)"
+    }
+  ]
+}

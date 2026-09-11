@@ -1,0 +1,36 @@
+{
+  "id": "dsh-pilot",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 3600,
+  "model_budget_seconds": 3600,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "deepseek-v4-flash-high",
+      "mode": "dsh",
+      "provider": "deepseek-dsv4-flash-cliproxy",
+      "model": "deepseek-dsv4-flash",
+      "reasoning_effort": "high",
+      "description": "DeepSeek V4 Flash via cliproxy, high reasoning"
+    },
+    {
+      "id": "gpt-5.6-luna-max",
+      "mode": "dsh",
+      "provider": "gpt-5.6-luna-cliproxy",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "max",
+      "stream_retries": 2,
+      "description": "GPT-5.6 Luna via cliproxy, max reasoning"
+    },
+    {
+      "id": "composer-25-regular",
+      "mode": "dsh",
+      "provider": "cursor-acp",
+      "model": "composer-2.5",
+      "description": "Full DSH headless agent on Composer 2.5 regular via llm-cursor-acp (composer-preset wire, not subagent or -p one-shot)"
+    }
+  ]
+}

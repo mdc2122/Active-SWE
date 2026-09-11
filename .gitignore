@@ -41,3 +41,15 @@ data/
 .vscode/
 *.swp
 *~
+
+# Local Morley pilot runtime (machine-specific, not for version control)
+.active-swe-tmp/
+.codex-astra/
+.claude-fable/
+.work/
+work/
+tmp_5417/
+.dummy
+.aswe-fix.py
+.prime-kernel-fulfill.jsonl.*
+typecheck.py

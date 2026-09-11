@@ -1,0 +1,20 @@
+{
+  "id": "goose-pilot-clinepass-kimi-k3-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/goose-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 900,
+  "model_budget_seconds": 900,
+  "models": [
+    {
+      "id": "clinepass-kimi-k3-high",
+      "provider": "custom_clinepass",
+      "model": "cline-pass/kimi-k3",
+      "description": "Kimi K3 high reasoning via Goose direct ClinePass API (preserves_thinking + thinking.keep=all, no shim, no cliproxy)",
+      "env": {
+        "GOOSE_THINKING_EFFORT": "high"
+      },
+      "env_file": "/Users/Morley/.config/goose/custom_providers/.custom_clinepass.env"
+    }
+  ]
+}

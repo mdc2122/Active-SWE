@@ -1,0 +1,31 @@
+# Headless profile overlay for Active-SWE DSH Composer lane.
+# Wires llm-cursor-acp (full DSH agent session on Composer via ACP + buzz shim).
+# Same cursor-agent path as Goose ACP and the shipped `composer` preset.
+- insert:
+    - id: llm-cursor-acp
+      name: '@local/dsh-llm-cursor-acp'
+      config:
+        provider: cursor-acp
+        displayName: Cursor Composer (ACP)
+        command: python3
+        args: ['/Users/Morley/buzz-composer25-regular-shim/cursor-acp-regular-composer.py']
+        permission: allow
+        env:
+          VM_SHIM_AGENT: __HOME__/.local/bin/cursor-agent
+        models:
+          - id: composer-2.5
+            name: Composer 2.5 (regular)
+            contextWindow: 200000
+
+- id: bash-sandbox
+  config:
+    timeoutMs: 180000
+    maxTimeoutMs: 900000
+
+- id: permission
+  config:
+    presets:
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access

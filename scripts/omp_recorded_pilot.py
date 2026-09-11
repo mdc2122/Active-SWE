@@ -50,10 +50,13 @@ def run_omp(
     thinking: str | None = None,
     advisor: bool = False,
 ) -> tuple[int, str]:
+    session_dir = log_path.parent / "omp-session"
     cmd = [
         "omp",
         "-p",
-        "--no-session",
+        "--session-dir",
+        str(session_dir),
+        "--print-thoughts",
         "--model",
         omp_model,
         "--auto-approve",
