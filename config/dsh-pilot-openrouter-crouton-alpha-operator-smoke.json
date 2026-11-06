@@ -1,0 +1,23 @@
+{
+  "id": "dsh-pilot-openrouter-crouton-alpha-operator-smoke",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/dsh-pilot",
+  "max_turns": 100,
+  "timeout_seconds": 1800,
+  "model_budget_seconds": 1800,
+  "dsh_bin": "dsh",
+  "dsh_profile": "headless",
+  "models": [
+    {
+      "id": "openrouter-crouton-alpha-high-operator",
+      "mode": "dsh",
+      "provider": "openrouter-crouton-alpha-cliproxy",
+      "model": "or-crouton-alpha",
+      "reasoning_effort": "high",
+      "dsh_preset": "operator",
+      "stream_retries": 2,
+      "env_file": "/Users/Morley/.config/cliproxy/client.env",
+      "description": "Crouton Alpha (stealth/crouton-alpha via OpenRouter cliproxy), high reasoning, DSH operator preset; requires ~/.dsh/settings.yaml provider openrouter-crouton-alpha-cliproxy (see docs/CLIPROXY_OPENROUTER_CROUTON_ALPHA.md)"
+    }
+  ]
+}

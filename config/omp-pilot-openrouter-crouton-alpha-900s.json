@@ -1,0 +1,20 @@
+{
+  "id": "omp-pilot-openrouter-crouton-alpha-900s",
+  "input": "runs/morley-pilot/20260821_220436/inputs/input.jsonl",
+  "output_root": "runs/omp-pilot",
+  "timeout_seconds": 900,
+  "model_budget_seconds": 2400,
+  "only_instances": [
+    "pylint-dev__pylint-5417",
+    "pylint-dev__pylint__4010",
+    "pylint-dev__pylint-6577"
+  ],
+  "models": [
+    {
+      "id": "crouton-alpha-openrouter-high",
+      "omp_model": "openrouter-crouton-alpha-cliproxy/or-crouton-alpha",
+      "thinking": "high",
+      "description": "Crouton Alpha (stealth/crouton-alpha) via OpenRouter through cliproxy; 900s/task cap; requires cliproxy alias or-crouton-alpha + OMP provider openrouter-crouton-alpha-cliproxy (see docs/CLIPROXY_OPENROUTER_CROUTON_ALPHA.md)"
+    }
+  ]
+}
